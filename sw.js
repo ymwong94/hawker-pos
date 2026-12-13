@@ -1,7 +1,7 @@
 // Keeps the app working offline once it has been opened online one time.
 // The page itself is fetched fresh when the internet is there (so updates arrive),
 // and comes from the saved copy when it isn't or the connection is too slow.
-const CACHE='hawker-pos-v2';
+const CACHE='hawker-pos-v3';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
